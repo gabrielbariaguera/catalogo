@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Catalogo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-1: #eef6ff;
+            --bg-2: #f7fff5;
+            --text: #243447;
+            --primary: #1f7cc2;
+            --primary-dark: #16649d;
+            --success: #218c5c;
+            --warn: #c5791f;
+            --card: #ffffff;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at 15% 20%, #d9ebff 0%, transparent 30%),
+                        radial-gradient(circle at 85% 80%, #dcf5e4 0%, transparent 35%),
+                        linear-gradient(130deg, var(--bg-1), var(--bg-2));
+            color: var(--text);
+            padding: 28px;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .title h1 {
+            font-size: 1.8rem;
+            margin-bottom: 4px;
+        }
+
+        .title p {
+            color: #4f6478;
+        }
+
+        .logout button {
+            text-decoration: none;
+            background: var(--primary);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .logout button:hover {
+            background: var(--primary-dark);
+        }
+
+        .user-chip {
+            color: #2f4f68;
+            font-weight: 700;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        .right-zone {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 12px 24px rgba(22, 58, 92, 0.08);
+        }
+
+        .card h2 {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            color: #4d6277;
+            margin-bottom: 12px;
+            min-height: 40px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+            color: #fff;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .btn-primary { background: var(--primary); }
+        .btn-primary:hover { background: var(--primary-dark); }
+
+        .btn-success { background: var(--success); }
+        .btn-success:hover { background: #1a724b; }
+
+        .btn-warn { background: var(--warn); }
+        .btn-warn:hover { background: #a36218; }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 18px;
+            }
+
+            .title h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topbar">
+        <div class="title">
+            <h1>Painel de Controle</h1>
+            <p>Use os atalhos abaixo para navegar no catalogo.</p>
+        </div>
+        <div class="right-zone">
+            <span class="user-chip">Usuario: <span sec:authentication="name"></span></span>
+            <div class="logout">
+                <form th:action="@{/logout}" method="post">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                    <button type="submit">Sair</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h2>Produtos</h2>
+            <p>Visualize os produtos cadastrados e consulte valores e categorias.</p>
+            <div class="actions">
+                <a class="btn btn-primary" href="/produtos">Ver produtos</a>
+                <a class="btn btn-success" href="/produtos/novo" sec:authorize="hasRole('ADMIN')">Novo produto</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Categorias</h2>
+            <p>Visualize categorias existentes. Somente ADMIN pode gerenciar.</p>
+            <div class="actions">
+                <a class="btn btn-primary" href="/categorias">Ver categorias</a>
+                <a class="btn btn-success" href="/categorias/nova" sec:authorize="hasRole('ADMIN')">Nova categoria</a>
+            </div>
+        </div>
+
+        <div class="card" sec:authorize="hasRole('ADMIN')">
+            <h2>Usuarios</h2>
+            <p>Cadastre novos usuarios e defina perfil USER ou ADMIN.</p>
+            <div class="actions">
+                <a class="btn btn-warn" href="/cadastro-usuario">Cadastrar usuario</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
