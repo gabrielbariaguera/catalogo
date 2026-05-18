@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel de Auditoria</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#f7f9fb; color:#333 }
+        .container { max-width:900px; margin:30px auto; }
+        table { width:100%; border-collapse: collapse; background:#fff; border-radius:6px; overflow:hidden }
+        thead { background:#343a40; color:#fff }
+        thead th { padding:12px 10px; text-align:left }
+        tbody td { padding:10px }
+        .low { background:#fff4e5 }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Painel de Auditoria - Histórico de Atualizações</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Quantidade</th>
+            <th>Categoria</th>
+            <th>Valor</th>
+            <th>Última Atualização</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${produtos}" th:classappend="${p.quantidade != null and p.quantidade &lt; 5 ? 'low' : null}">
+            <td th:text="${p.nome}"></td>
+            <td th:text="${p.quantidade}"></td>
+            <td th:text="${p.categoria != null ? p.categoria.nome : '-'}"></td>
+            <td th:text="${p.valor}"></td>
+            <td th:text="${p.dataAtualizacao != null ? p.dataAtualizacao : p.dataCadastro}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

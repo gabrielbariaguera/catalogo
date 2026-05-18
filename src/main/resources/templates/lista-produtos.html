@@ -232,10 +232,16 @@
     <a class="add" href="/produtos/novo" sec:authorize="hasRole('ADMIN')">Adicionar Produto</a>
     <a class="add" href="/cadastro-usuario" sec:authorize="hasRole('ADMIN')">Cadastrar Usuario</a>
 </div>
+<div style="display:flex; justify-content:center; margin-top: 12px;">
+    <div th:if="${mensagem}" style="background:#d4edda; color:#155724; padding:10px 14px; border-radius:6px; max-width:700px; width:100%; text-align:center;"> 
+        <span th:text="${mensagem}"></span>
+    </div>
+</div>
 <table>
     <thead>
     <tr>
         <th>Nome</th>
+        <th>Quantidade</th>
         <th>Categoria</th>
         <th>Valor</th>
         <th>Data</th>
@@ -256,11 +262,12 @@
     </tr>
     </thead>
     <tbody>
-    <tr th:each="p : ${produtos}">
+    <tr th:each="p : ${produtos}" th:classappend="${p.quantidade != null and p.quantidade &lt; 5 ? 'low-stock' : null}">
         <td th:text="${p.nome}"></td>
+        <td th:text="${p.quantidade}"></td>
         <td th:text="${p.categoria.nome}"></td>
         <td th:text="${p.valor}" th:classappend="${p.valor > 1000 ? 'textColor' : null}"></td>
-        <td th:text="${p.dataCadastro}"></td>
+        <td th:text="${p.dataAtualizacao != null ? p.dataAtualizacao : p.dataCadastro}"></td>
         <td>
             <a class="btn-editar" th:href="@{/produtos/editar/{id}(id=${p.idProduto})}" sec:authorize="hasRole('ADMIN')">Editar</a>
 
@@ -271,6 +278,12 @@
     </tr>
     </tbody>
 </table>
+
+<style>
+    .low-stock {
+        background-color: #fff4e5;
+    }
+</style>
 
 </body>
 </html>

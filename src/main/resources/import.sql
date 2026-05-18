@@ -1,3 +1,4 @@
---INSERT INTO TB_PRODUTO (id_produto, nome, valor) VALUES (1, 'Notebook', 2000.00);
---INSERT INTO TB_PRODUTO (id_produto, nome, valor) VALUES (2, 'Mouse', 20.00);
---INSERT INTO TB_PRODUTO (id_produto, nome, valor) VALUES (3, 'Monitor', 1150.00);
+-- Exemplos com a nova coluna QUANTIDADE (Hibernate irá sincronizar schema quando usar spring.jpa.hibernate.ddl-auto=update)
+--INSERT INTO TB_PRODUTO (id_produto, nome, valor, quantidade) VALUES (1, 'Notebook', 2000.00, 10);
+--INSERT INTO TB_PRODUTO (id_produto, nome, valor, quantidade) VALUES (2, 'Mouse', 20.00, 3);
+--INSERT INTO TB_PRODUTO (id_produto, nome, valor, quantidade) VALUES (3, 'Monitor', 1150.00, 7);

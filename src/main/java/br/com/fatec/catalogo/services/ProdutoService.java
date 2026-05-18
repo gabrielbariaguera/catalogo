@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.time.LocalDateTime;
 
 @Service
 public class ProdutoService {
@@ -68,12 +69,26 @@ public class ProdutoService {
             throw new IllegalArgumentException("Já existe um produto com esse nome.");
         }
 
+        if (produto.getQuantidade() == null) {
+            throw new IllegalArgumentException("Informe a quantidade do produto.");
+        }
+
+        if (produto.getQuantidade() < 0) {
+            throw new IllegalArgumentException("A quantidade não pode ser negativa.");
+        }
+
+        produto.setDataAtualizacao(LocalDateTime.now());
+
         repository.save(produto);
     }
 
     @Transactional
     public void excluir(long id){
         repository.deleteById(id);
+    }
+
+    public List<ProdutoModel> listarOrdenadosPorAtualizacao() {
+        return repository.findAllByOrderByDataAtualizacaoDesc();
     }
 
 }

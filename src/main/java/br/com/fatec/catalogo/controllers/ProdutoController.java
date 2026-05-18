@@ -5,6 +5,8 @@ import br.com.fatec.catalogo.services.CategoriaService;
 import br.com.fatec.catalogo.services.ProdutoService;
 import jakarta.validation.Valid;
 import org.springframework.ui.Model;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import java.time.LocalDateTime;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
@@ -39,7 +41,8 @@ public class ProdutoController {
     public String salvarProduto(
             @Valid @ModelAttribute("produto") ProdutoModel produto,
             BindingResult result,
-            Model model){
+            Model model,
+            RedirectAttributes redirectAttributes){
 
         String view = produto.getIdProduto() != null ? "editar-produto" : "cadastro-produto";
 
@@ -57,12 +60,14 @@ public class ProdutoController {
             return view;
         }
 
+        redirectAttributes.addFlashAttribute("mensagem", "Operação realizada com sucesso em " + LocalDateTime.now());
         return "redirect:/produtos";
     }
 
     @GetMapping("/excluir/{id}")
-    public String excluir(@PathVariable long id){
+    public String excluir(@PathVariable long id, RedirectAttributes redirectAttributes){
         service.excluir(id);
+        redirectAttributes.addFlashAttribute("mensagem", "Produto removido com sucesso em " + LocalDateTime.now());
         return "redirect:/produtos";
     }
 

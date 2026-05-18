@@ -13,7 +13,7 @@ public class UsuarioDataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        usuarioService.criarOuAtualizarUsuarioPadrao("Administrador", "admin", "admin@catalogo.local", "12345", "ADMIN");
+        usuarioService.criarOuAtualizarUsuarioPadrao("Administrador", "admin", "admin@catalogo.local", "admin123", "ADMIN");
         usuarioService.criarOuAtualizarUsuarioPadrao("Aluno", "aluno", "aluno@catalogo.local", "12345", "USER");
     }
 }

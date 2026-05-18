@@ -3,6 +3,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
 import java.io.Serializable;
@@ -33,9 +34,20 @@ public class ProdutoModel implements Serializable {
     @Column(updatable = false)
     private LocalDateTime dataCadastro;
 
+    private LocalDateTime dataAtualizacao;
+
+    @NotNull(message = "A quantidade é obrigatória.")
+    @Min(value = 0, message = "A quantidade não pode ser negativa.")
+    private Integer quantidade;
+
     @PrePersist
     public void prePersist() {
         this.dataCadastro = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    public void preUpdate() {
+        this.dataAtualizacao = LocalDateTime.now();
     }
 
     //Getters and Setters
@@ -55,4 +67,8 @@ public class ProdutoModel implements Serializable {
     public void setCategoria(CategoriaModel categoria) { this.categoria = categoria; }
     public LocalDateTime getDataCadastro() {return dataCadastro;}
     public void setDataCadastro(LocalDateTime dataCadastro) {this.dataCadastro = dataCadastro;}
+    public LocalDateTime getDataAtualizacao() { return dataAtualizacao; }
+    public void setDataAtualizacao(LocalDateTime dataAtualizacao) { this.dataAtualizacao = dataAtualizacao; }
+    public Integer getQuantidade() { return quantidade; }
+    public void setQuantidade(Integer quantidade) { this.quantidade = quantidade; }
 }

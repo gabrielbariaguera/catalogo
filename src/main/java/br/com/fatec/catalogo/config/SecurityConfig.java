@@ -20,7 +20,7 @@ public class SecurityConfig {
                         .requestMatchers("/").authenticated()
                         .requestMatchers("/dashboard").authenticated()
                         .requestMatchers("/cadastro-usuario", "/usuarios/salvar").hasRole("ADMIN")
-                        .requestMatchers("/produtos/novo", "/produtos/salvar", "/produtos/editar/**", "/produtos/excluir/**").hasRole("ADMIN")
+                        .requestMatchers("/produtos/novo", "/produtos/salvar", "/produtos/editar/**", "/produtos/excluir/**", "/auditoria/**", "/auditoria").hasRole("ADMIN")
                         .requestMatchers("/categorias/nova", "/categorias/salvar", "/categorias/editar/**", "/categorias/excluir/**").hasRole("ADMIN")
                         .requestMatchers("/categorias", "/categorias/**").authenticated()
                         .requestMatchers("/produtos", "/produtos/**").authenticated()
